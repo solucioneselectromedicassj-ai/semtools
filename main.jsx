@@ -175,6 +175,16 @@ function App() {
       window.history.replaceState({}, "", window.location.pathname);
     }
   }, []); // null=auto, 1=forzar paso 1, 2=forzar paso 2
+  // Abrir una herramienta directo desde un enlace: ?tool=brujula (lo usa Elena, el asistente de voz). Solo abre la pantalla.
+  useEffect(()=>{
+    try{
+      const id = new URLSearchParams(window.location.search).get("tool");
+      if(id && Object.prototype.hasOwnProperty.call(TOOL, id)){
+        setTool(id);
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+    }catch(_e){}
+  }, []);
   const [showOnboard,setShowOnboard]=useState(()=>{
     try{ const k=localStorage.getItem("sem_gemini_key"); return !k; }
     catch(_e){ return false; }
